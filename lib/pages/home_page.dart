@@ -7,6 +7,7 @@ import '../services/storage_service.dart';
 import '../services/translation_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/elegant_card.dart';
+import 'ai_advisor_page.dart';
 import 'dashboard_page.dart';
 import 'input_page.dart';
 
@@ -107,6 +108,27 @@ class _HomePageState extends State<HomePage> {
                               Icons.dashboard_rounded,
                               size: 18,
                               color: AppColors.accent,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        // Oracle/AI Advisor Button
+                        GestureDetector(
+                          onTap: () => Get.to(() => const AiAdvisorPage()),
+                          child: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFF8B5CF6), Color(0xFF06B6D4)],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(
+                              Icons.auto_awesome,
+                              size: 18,
+                              color: Colors.white,
                             ),
                           ),
                         ),

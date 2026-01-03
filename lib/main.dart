@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'pages/ai_advisor_page.dart';
 import 'pages/dashboard_page.dart';
 import 'pages/home_page.dart';
 import 'pages/input_page.dart';
@@ -32,6 +33,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: '/', page: () => const HomePage()),
         GetPage(name: '/input', page: () => const InputPage()),
         GetPage(name: '/dashboard', page: () => const DashboardPage()),
+        GetPage(name: '/oracle', page: () => const AiAdvisorPage()),
       ],
     );
   }
