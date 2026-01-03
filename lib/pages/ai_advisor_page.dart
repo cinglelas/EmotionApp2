@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+import '../config/api_config.dart';
 import '../models/daily_record.dart';
 import '../services/storage_service.dart';
 import '../services/translation_service.dart';
@@ -32,9 +33,9 @@ class _AiAdvisorPageState extends State<AiAdvisorPage>
   int _currentLineIndex = 0;
   Timer? _revealTimer;
 
-  // Configure your API settings here
-  static const String _apiKey = 'YOUR_API_KEY'; // Replace with your API key
-  static const String _apiUrl = 'https://api.openai.com/v1/chat/completions';
+  // API settings from config file (lib/config/api_config.dart)
+  static const String _apiKey = ApiConfig.apiKey;
+  static const String _apiUrl = ApiConfig.apiUrl;
 
   @override
   void initState() {
@@ -479,24 +480,27 @@ Please provide your insights in 3-4 short paragraphs. Each paragraph should be d
           'Authorization': 'Bearer $_apiKey',
         },
         body: jsonEncode({
-          'model': 'gpt-3.5-turbo',
+          'model': ApiConfig.model,
           'messages': [
             {'role': 'user', 'content': prompt}
           ],
-          'max_tokens': 500,
-          'temperature': 0.7,
+          'stream': false,
         }),
       );
 
       if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+        // Decode with UTF-8 to properly handle Chinese characters
+        final responseBody = utf8.decode(response.bodyBytes);
+        final data = jsonDecode(responseBody);
         return data['choices'][0]['message']['content'];
       } else {
-        throw Exception('API error: ${response.statusCode}');
+        // Also decode error response with UTF-8
+        final errorBody = utf8.decode(response.bodyBytes);
+        throw Exception('API error: ${response.statusCode} - $errorBody');
       }
     } catch (e) {
-      // Return demo response on error
-      return _generateDemoResponse(records);
+      // Show error message instead of silently returning demo
+      rethrow;
     }
   }
 
